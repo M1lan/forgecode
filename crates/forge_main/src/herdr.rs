@@ -36,7 +36,7 @@ fn next_seq() -> u64 {
         .map(|d| d.as_millis() as u64)
         .unwrap_or(0);
     let prev = SEQ
-        .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |last| {
+        .try_update(Ordering::Relaxed, Ordering::Relaxed, |last| {
             Some(now.max(last + 1))
         })
         .unwrap_or(0);
