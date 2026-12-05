@@ -65,6 +65,7 @@ lcov.info
 
 # Beads database schema migration recovery artifacts
 .beads/.beads.db.schema-migration-*
+.beads/*.db.fsqlite-*
 
 # Local pnpm metadata (npm lockfile is canonical)
 pnpm-lock.yaml
